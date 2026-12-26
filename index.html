@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baby Shower - Leonel Alejandro</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #ec0000;
+      color: #f0f0f5;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    /* Imágenes flotantes en el fondo (100% nítidas) */
+    .floating-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .floating-img {
+      position: absolute;
+      height: auto;
+      opacity: 1;
+      border-radius: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+      animation: flotar 12s ease-in-out infinite;
+    }
+
+    .img-1 { top: 8%;  left: 6%;  width: 120px; animation-duration: 14s; }
+    .img-2 { top: 62%; left: 7%;  width: 130px; animation-duration: 11s; animation-delay: -3s; }
+    .img-3 { top: 22%; right: 6%; width: 140px; animation-duration: 16s; animation-delay: -5s; }
+
+    @keyframes flotar {
+      0%   { transform: translate(0, 0) rotate(-3deg); }
+      50%  { transform: translate(18px, -25px) rotate(6deg); }
+      100% { transform: translate(0, 0) rotate(-3deg); }
+    }
+
+    canvas#webCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hanging-spider {
+      position: fixed;
+      top: 0;
+      right: 10%;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: drop 4s ease-in-out infinite alternate;
+      cursor: pointer;
+    }
+
+    .silk-thread {
+      width: 2px;
+      height: 110px;
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .spider-icon {
+      font-size: 2.3rem;
+      filter: drop-shadow(0 0 8px rgba(222, 60, 73, 0.7));
+      transition: transform 0.3s ease;
+    }
+
+    .hanging-spider:hover .spider-icon {
+      transform: scale(1.25) rotate(15deg);
+    }
+
+    @keyframes drop {
+      0% { transform: translateY(-20px); }
+      100% { transform: translateY(30px); }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      background: rgba(18, 18, 26, 0.78);
+      border: 1px solid rgba(222, 60, 73, 0.45);
+      border-radius: 18px;
+      padding: 2.2rem 2rem;
+      max-width: 460px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.65), 0 0 22px rgba(222, 60, 73, 0.18);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(222, 60, 73, 0.18);
+      color: #ff6b78;
+      border: 1px solid rgba(222, 60, 73, 0.5);
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      text-shadow: 0 0 12px rgba(222, 60, 73, 0.5);
+    }
+
+    .subtitle {
+      color: #c6c6d6;
+      font-size: 1rem;
+      margin-bottom: 1.2rem;
+      line-height: 1.5;
+    }
+
+    /* Cuenta regresiva */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.6rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .time-box {
+      background: rgba(222, 60, 73, 0.12);
+      border: 1px solid rgba(222, 60, 73, 0.35);
+      border-radius: 10px;
+      padding: 0.6rem 0.3rem;
+    }
+
+    .time-box span {
+      display: block;
+      font-size: 1.45rem;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .time-box small {
+      font-size: 0.72rem;
+      color: #ff6b78;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .details, .gifts-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1.4rem;
+      text-align: left;
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    .details strong, .gifts-box h2 {
+      color: #ff6b78;
+    }
+
+    .gifts-box {
+      text-align: center;
+    }
+
+    .gifts-box h2 {
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .gifts-box p {
+      font-size: 0.88rem;
+      color: #d6d6e4;
+      line-height: 1.5;
+      margin-bottom: 0.75rem;
+    }
+
+    .gift-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+
+    .btn-gift {
+      display: inline-block;
+      padding: 0.5rem 0.95rem;
+      background: rgba(222, 60, 73, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(222, 60, 73, 0.55);
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-gift:hover {
+      background: rgba(222, 60, 73, 0.38);
+      transform: translateY(-1px);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      text-align: left;
+    }
+
+    label {
+      font-size: 0.85rem;
+      color: #b8b8c8;
+      margin-bottom: -0.45rem;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(11, 11, 15, 0.9);
+      color: #ffffff;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: #de3c49;
+    }
+
+    .btn-spider {
+      margin-top: 0.4rem;
+      background: #de3c49;
+      color: #fff;
+      border: none;
+      padding: 0.85rem 1.5rem;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-spider:hover {
+      background: #f04856;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(222, 60, 73, 0.45);
+    }
+
+    .note {
+      margin-top: 0.8rem;
+      font-size: 0.8rem;
+      color: #88889a;
+      text-align: center;
+    }
+
+    .btn-map {
+      display: inline-block;
+      margin-top: 0.45rem;
+      padding: 0.45rem 0.9rem;
+      background: rgba(222, 60, 73, 0.15);
+      color: #ff6b78;
+      border: 1px solid rgba(222, 60, 73, 0.5);
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-map:hover {
+      background: rgba(222, 60, 73, 0.3);
+      transform: translateY(-1px);
+    }
+
+    /* Ajustes especiales para celular */
+    @media (max-width: 600px) {
+      .card {
+        background: rgba(18, 18, 26, 0.72);
+        padding: 1.8rem 1.3rem;
+        margin-top: 2rem;
+      }
+
+      .hanging-spider {
+        right: 4%;
+        transform: scale(0.85);
+      }
+
+      .silk-thread {
+        height: 55px;
+      }
+
+      .img-1 { top: 2%;  left: 3%;  width: 95px; }
+      .img-2 { top: 82%; left: 3%;  width: 100px; }
+      .img-3 { top: 75%; right: 3%; width: 100px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Imágenes flotando en el fondo -->
+  <div class="floating-bg">
+    <img src="chuponbb.jpg" alt="" class="floating-img img-1">
+    <img src="spidybb.jpg" alt="" class="floating-img img-2">
+    <img src="spidermannbb.jpg" alt="" class="floating-img img-3">
+  </div>
+
+  <canvas id="webCanvas"></canvas>
+
+  <div class="hanging-spider" onclick="toggleAlerta()" title="¡Tócame!">
+    <div class="silk-thread"></div>
+    <div class="spider-icon">🕷️</div>
+  </div>
+
+  <div class="card">
+    <div class="badge">¡Estás invitadooo! 🕸️</div>
+    <h1>Baby Shower de Leonel Alejandro</h1>
+    <p class="subtitle">Te esperamos para celebrar la próxima llegada de nuestro pequeño héroe.</p>
+
+    <div class="countdown" id="countdown">
+      <div class="time-box"><span id="dias">00</span><small>Días</small></div>
+      <div class="time-box"><span id="horas">00</span><small>Horas</small></div>
+      <div class="time-box"><span id="minutos">00</span><small>Min</small></div>
+      <div class="time-box"><span id="segundos">00</span><small>Seg</small></div>
+    </div>
+
+    <div class="details">
+      <div><strong>Fecha:</strong> Domingo 24 de enero de 2027</div>
+      <div><strong>Hora:</strong> Hora de inicio 2:30 pm</div>
+      <div>
+        <strong>Lugar:</strong> SALON DE FIESTAS PRINCESS CDA. CALLE 4 B, SANTIAGO ATEPETLAC GUSTAVO A MADERO 07640 CIUDAD DE MEXICO <br>
+        <a href="https://maps.app.goo.gl/JVLrR1BtKvh26rQ96" target="_blank" class="btn-map">
+          Ver ubicación en Google Maps 📍
+        </a>
+      </div>
+    </div>
+
+    <!-- Sección de Mesa de Regalos -->
+    <div class="gifts-box">
+      <h2>🎁 Mesa de regalos</h2>
+      <p>Tu presencia es nuestro mejor regalo, pero si deseas tener un detalle con Leonel Alejandro, te dejamos estas opciones:</p>
+      <div class="gift-links">
+      <a href="https://mesaderegalos.liverpool.com.mx/milistaderegalos/60080007" target="_blank" class="btn-gift">Liverpool 🛍️</a>
+      </div>
+    </div>
+
+    <form action="https://formsubmit.co/julioalejandro028@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="Confirmación Baby Shower - Leonel Alejandro">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+
+      <label for="nombre">Tu nombre completo</label>
+      <input type="text" id="nombre" name="Nombre" placeholder="Ej. Ana López" required>
+
+      <label for="asistencia">¿Nos acompañas?</label>
+      <select id="asistencia" name="Asistencia" required>
+        <option value="Sí, confirmo mi asistencia">Sí, ¡ahí estaré!</option>
+        <option value="No podré asistir">No podré asistir</option>
+      </select>
+
+      <button type="submit" class="btn-spider">Confirmar asistencia 🕷️</button>
+    </form>
+
+    <div class="note" id="estado">Tu confirmación se enviará directo a nuestro correo.</div>
+  </div>
+
+  <script>
+    // --- Cuenta regresiva para el 24 de enero de 2027 a las 2:30 PM ---
+    const fechaEvento = new Date('2027-01-24T14:30:00-06:00').getTime();
+
+    function actualizarCuenta() {
+      const ahora = new Date().getTime();
+      const diferencia = fechaEvento - ahora;
+
+      if (diferencia <= 0) {
+        document.getElementById('countdown').innerHTML =
+          '<div style="grid-column: span 4; color: #ff6b78; font-weight: bold; padding: 0.6rem;">¡Hoy es el gran día! 🎉</div>';
+        return;
+      }
+
+      const d = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+      document.getElementById('dias').textContent = String(d).padStart(2, '0');
+      document.getElementById('horas').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutos').textContent = String(m).padStart(2, '0');
+      document.getElementById('segundos').textContent = String(s).padStart(2, '0');
+    }
+
+    actualizarCuenta();
+    setInterval(actualizarCuenta, 1000);
+
+    // --- Interacción de la araña ---
+    let alerta = false;
+    function toggleAlerta() {
+      alerta = !alerta;
+      document.getElementById('estado').textContent = alerta
+        ? '¡Sentido arácnido activado para recibir a Leonel Alejandro!'
+        : 'Tu confirmación se enviará directo a nuestro correo.';
+    }
+
+    // --- Fondo de telaraña interactiva ---
+    const canvas = document.getElementById('webCanvas');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    const puntos = [];
+    const mouse = { x: null, y: null, radius: 140 };
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.x;
+      mouse.y = e.y;
+    });
+    window.addEventListener('mouseout', () => {
+      mouse.x = null;
+      mouse.y = null;
+    });
+
+    for (let i = 0; i < 65; i++) {
+      puntos.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.6,
+        vy: (Math.random() - 0.5) * 0.6
+      });
+    }
+
+    function animar() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < puntos.length; i++) {
+        const p = puntos[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        ctx.fillStyle = alerta ? 'rgba(222, 60, 73, 0.85)' : 'rgba(255, 255, 255, 0.6)';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+        ctx.fill();
+
+        for (let j = i + 1; j < puntos.length; j++) {
+          const p2 = puntos[j];
+          const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+          if (dist < 110) {
+            ctx.strokeStyle = alerta
+              ? `rgba(222, 60, 73, ${1 - dist / 110})`
+              : `rgba(255, 255, 255, ${(1 - dist / 110) * 0.25})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.stroke();
+          }
+        }
+
+        if (mouse.x !== null) {
+          const distMouse = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+          if (distMouse < mouse.radius) {
+            ctx.strokeStyle = alerta
+              ? `rgba(222, 60, 73, ${1 - distMouse / mouse.radius})`
+              : `rgba(255, 255, 255, ${(1 - distMouse / mouse.radius) * 0.6})`;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(animar);
+    }
+    animar();
+  </script>
+</body>
+</html>
